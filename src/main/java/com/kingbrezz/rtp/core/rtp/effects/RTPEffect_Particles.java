@@ -68,7 +68,6 @@ public class RTPEffect_Particles {
                   case "EXPLODE":
                      this.partExplosion(p);
                      break;
-                  case String:
                   case "SCAN":
                   default:
                      this.partScan(p);
@@ -88,7 +87,7 @@ public class RTPEffect_Particles {
          Vector vec = this.getVecCircle(index);
 
          for(ParticleEffect effect : this.effects) {
-            effect.display(loc.clone().add(vec), new Vector((double)0.0F, (double)-0.125F, (double)0.0F), 0.15F, 0, (ParticleData)null, (Player[])(p));
+            effect.display(loc.clone().add(vec), new Vector((double)0.0F, (double)-0.125F, (double)0.0F), 0.15F, 0, (ParticleData)null, new Player[]{p});
          }
       }
 
