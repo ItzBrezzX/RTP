@@ -4,7 +4,6 @@ import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.events.PacketContainer;
 import com.google.common.base.Objects;
-import java.lang.reflect.InvocationTargetException;
 import org.bukkit.entity.Player;
 
 public abstract class AbstractPacket {
@@ -25,11 +24,7 @@ public abstract class AbstractPacket {
    }
 
    public void sendPacket(Player receiver) {
-      try {
-         ProtocolLibrary.getProtocolManager().sendServerPacket(receiver, this.getHandle());
-      } catch (InvocationTargetException e) {
-         throw new RuntimeException("Cannot send packet.", e);
-      }
+      ProtocolLibrary.getProtocolManager().sendServerPacket(receiver, this.getHandle());
    }
 
    public void broadcastPacket() {
