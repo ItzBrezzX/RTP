@@ -70,6 +70,8 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Validate website
         run: test -s website/index.html
