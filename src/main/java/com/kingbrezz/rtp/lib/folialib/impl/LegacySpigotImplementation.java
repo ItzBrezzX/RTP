@@ -32,21 +32,21 @@ public class LegacySpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<Void> runNextTick(Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       WrappedTask[] taskReference = new WrappedTask[1];
       taskReference[0] = this.wrapTask(this.scheduler.runTask(this.plugin, () -> {
          consumer.accept(taskReference[0]);
-         future.complete((Object)null);
+         future.complete(null);
       }));
       return future;
    }
 
    public CompletableFuture<Void> runAsync(Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       WrappedTask[] taskReference = new WrappedTask[1];
       taskReference[0] = this.wrapTask(this.scheduler.runTaskAsynchronously(this.plugin, () -> {
          consumer.accept(taskReference[0]);
-         future.complete((Object)null);
+         future.complete(null);
       }));
       return future;
    }
@@ -158,7 +158,7 @@ public class LegacySpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<EntityTaskResult> runAtEntity(Entity entity, Consumer<WrappedTask> consumer) {
-      CompletableFuture<EntityTaskResult> future = new CompletableFuture();
+      CompletableFuture<EntityTaskResult> future = new CompletableFuture<>();
       WrappedTask[] taskReference = new WrappedTask[1];
       taskReference[0] = this.wrapTask(this.scheduler.runTask(this.plugin, () -> {
          consumer.accept(taskReference[0]);
@@ -168,7 +168,7 @@ public class LegacySpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<EntityTaskResult> runAtEntityWithFallback(Entity entity, Consumer<WrappedTask> consumer, Runnable fallback) {
-      CompletableFuture<EntityTaskResult> future = new CompletableFuture();
+      CompletableFuture<EntityTaskResult> future = new CompletableFuture<>();
       WrappedTask[] taskReference = new WrappedTask[1];
       taskReference[0] = this.wrapTask(this.scheduler.runTask(this.plugin, () -> {
          if (entity.isValid()) {
@@ -238,7 +238,7 @@ public class LegacySpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<Boolean> teleportAsync(Player player, Location location) {
-      CompletableFuture<Boolean> future = new CompletableFuture();
+      CompletableFuture<Boolean> future = new CompletableFuture<>();
       this.runAtEntity(player, (task) -> {
          if (player.isValid() && player.isOnline()) {
             player.teleport(location);
