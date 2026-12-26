@@ -1,0 +1,10 @@
+SOURCE STATUS
+
+This repository was assembled from:
+- RTP-1.0.jar_Decompiler.com.zip (decompiled Java source and plugin resources)
+- web.html (documentation website)
+
+The Java source has been organized into the Gradle source layout. Decompiled code can
+contain reconstruction errors and may require manual corrections before a successful
+build. GitHub Actions compiles the plugin and publishes the website; a successful
+workflow run is the build verification.

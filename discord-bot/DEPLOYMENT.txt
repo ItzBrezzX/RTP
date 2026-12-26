@@ -1,0 +1,14 @@
+DISCORD BUILD BOT
+
+Runtime: Node.js 20+
+
+1. Create a Discord application and bot, then invite it with the applications.commands scope.
+2. Create a GitHub fine-grained personal access token with access to this repository and Contents: Read and write.
+3. Deploy this folder to a Node.js host.
+4. Set the variables from .env.example in the host's environment.
+5. Set ALLOWED_USER_IDS and/or ALLOWED_ROLE_IDS. The command is denied to everyone if neither list contains the caller.
+6. Add a GitHub Actions repository secret named DISCORD_WEBHOOK_URL if you want workflow completion messages in Discord.
+7. Enable GitHub Pages for the repository and select GitHub Actions as the deployment source.
+
+The bot registers /build. It dispatches the build workflow for BUILD_BRANCH.
+Do not commit .env files, bot tokens, or GitHub tokens.

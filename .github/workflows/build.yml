@@ -1,0 +1,109 @@
+name: Build RTP and Deploy Documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Git branch to build
+        required: false
+        default: main
+  repository_dispatch:
+    types: [build-from-discord]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rtp-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin:
+    name: Compile RTP plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.branch || inputs.branch || github.ref }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+
+      - name: Build plugin
+        run: gradle clean build
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: RTP-${{ github.run_number }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
+
+  documentation:
+    name: Publish documentation website
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.branch || inputs.branch || github.ref }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Validate website
+        run: test -s website/index.html
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    name: Notify Discord
+    runs-on: ubuntu-latest
+    needs: [plugin, documentation]
+    if: always()
+    steps:
+      - name: Send build result
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PLUGIN_RESULT: ${{ needs.plugin.result }}
+          DOCS_RESULT: ${{ needs.documentation.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL is not configured; skipping notification."
+            exit 0
+          fi
+          if [ "$PLUGIN_RESULT" = "success" ] && [ "$DOCS_RESULT" = "success" ]; then
+            STATUS="RTP build and documentation deployment completed successfully."
+          else
+            STATUS="RTP workflow finished with issues. Plugin: $PLUGIN_RESULT; Documentation: $DOCS_RESULT."
+          fi
+          curl --fail-with-body -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg content "$STATUS
+$RUN_URL" '{content: $content}')"

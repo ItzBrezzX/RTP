@@ -1,0 +1,11 @@
+package com.kingbrezz.rtp.lib.paperlib.environments;
+
+public class SpigotEnvironment extends CraftBukkitEnvironment {
+   public String getName() {
+      return "Spigot";
+   }
+
+   public boolean isSpigot() {
+      return true;
+   }
+}

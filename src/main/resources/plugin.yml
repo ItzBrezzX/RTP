@@ -1,0 +1,92 @@
+main: com.kingbrezz.rtp.RTP
+version: '${version}'
+name: RTP
+author: KingBrezz
+folia-supported: true
+softdepend:
+    - Vault
+    - WorldGuard #Respect WorldGuard areas (https://dev.bukkit.org/projects/worldguard)
+    - GriefPrevention #Respect GriefPrevention areas (https://www.spigotmc.org/resources/griefprevention.1884/)
+    - Towny #Respect Towny areas (https://www.spigotmc.org/resources/towny.72694/)
+    - RedProtect #Respect RedProtect areas (https://www.spigotmc.org/resources/redprotect.15841/)
+      ##Saber Factions And FactionsUUID have the name plugin.yml name!##
+      #Respect SaberFactions areas (https://www.spigotmc.org/resources/saberfactions.69771/)
+      #Respect FactionsUUID areas (https://www.spigotmc.org/resources/factionsuuid.1035/)
+    - Factions
+    - Lands #Respect Lands areas (https://www.spigotmc.org/resources/lands.53313/)
+    - Residence #Respect Residence areas (https://www.spigotmc.org/resources/residence.11480/)
+    - Kingdoms #Respect KingdomsX areas (https://www.spigotmc.org/resources/kingdomsx.77670/)
+    - hClaims #Respect hClaims areas (https://www.spigotmc.org/resources/hclaims.90540/)
+    - GriefDefender #Respect GriefDefender areas (https://www.spigotmc.org/resources/griefdefender.68900/)
+    - UltimateClaims #Respect UltimateClaims areas (https://songoda.com/marketplace/product/ultimateclaims-the-ultimate-claiming-plugin.65)
+    - Pueblos #Respect Pueblos regions (https://www.spigotmc.org/resources/pueblos.91255/) 
+
+    - ProtocolLib
+    - Multiverse-Core #Forcing Multiverse to load BEFORE RTP
+    - Essentials #adds `/back` support
+    - PlaceholderAPI
+api-version: '1.13'
+
+commands:
+    rtp:
+        aliases: [brtp, rtp, randomtp, wild, wildtp]
+        description: Randomly teleport to a location
+
+permissions:
+    rtp.*:
+        children:
+            rtp.use: true
+            rtp.world.*: true
+            rtp.bypass.*: true
+            rtp.player: true
+            rtp.reload: true
+            rtp.updater: true
+            rtp.biome: true
+            rtp.version: true
+    rtp.world.*:
+        description: RTP in all enabled worlds
+    rtp.bypass.*:
+            children:
+                rtp.bypass.cooldown: true
+                rtp.bypass.delay: true
+                rtp.bypass.economy: true
+    rtp.use:
+        description: Use RTP command
+        default: true
+    rtp.version:
+        description: See which version is running
+    rtp.world:
+        description: Use world command
+    rtp.player:
+        description: RTP another player
+    rtp.biome:
+        description: RTP to specific biomes
+    rtp.location:
+        description: RTP using a specific location
+    rtp.group.*:
+        description: Use a permission group to rtp with different restrictions
+    rtp.sign:
+        description: Ability to create an RTP sign
+    rtp.bypass.cooldown:
+        description: Bypass cooldowns
+    rtp.bypass.delay:
+        description: Bypass delays
+    rtp.bypass.economy:
+        description: Bypass economy
+    rtp.bypass.hunger:
+        description: Bypass hunger
+    rtp.reload:
+        description: Reload the config
+        default: op
+    rtp.updater:
+        description: Get notification on new updates
+        default: op
+    rtp.info:
+        description: View info about all worlds rtp will work in
+        default: op
+    rtp.test:
+        description: While debugger enabled, be able to test particles, potion effects and sounds
+        default: op
+    rtp.edit:
+        description: Edit a custom/default world rtp center/radius
+        default: op

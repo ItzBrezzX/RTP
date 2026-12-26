@@ -1,0 +1,61 @@
+permissions:
+    rtp.*:
+        children:
+            rtp.use: true
+            rtp.world: true
+            rtp.world.*: true
+            rtp.bypass.*: true
+            rtp.player: true
+            rtp.reload: true
+            rtp.updater: true
+            rtp.group.*: true
+    rtp.world:
+        description: Ability to use the world command
+    rtp.world.*:
+        description: RTP in all enabled worlds
+    rtp.world.<world>:
+        description: RTP in world named world
+    rtp.bypass.*:
+        children:
+            rtp.bypass.cooldown: true
+            rtp.bypass.delay: true
+            rtp.bypass.economy: true
+            rtp.bypass.hunger: true
+    rtp.use:
+        description: Use RTP command
+        default: true
+    rtp.player:
+        description: RTP another player
+    rtp.biome:
+        description: RTP to specific biomes
+    rtp.sign:
+        description: Ability to create an RTP sign
+    #Locations
+    rtp.location:
+        description: Ability to use the location command
+    rtp.location.*:
+        description: Ability to use all locations if permissions are enabled in locations.yml
+        default: op
+    #Bypasses
+    rtp.bypass.cooldown:
+        description: Bypass cooldowns
+    rtp.bypass.delay:
+        description: Bypass delays
+    rtp.bypass.economy:
+        description: Bypass economy
+    rtp.bypass.hunger:
+        description: Bypass hunger
+    #Reload
+    rtp.reload:
+        description: Reload the config
+        default: op
+    rtp.updater:
+        description: Get notification on new updates
+        default: op
+    rtp.test:
+        description: While debugger enabled, be able to test particles, potion effects and sounds
+        default: op
+    #Permission Groups
+    rtp.group.*:
+        description: Allow access to all permission groups
+        default: op

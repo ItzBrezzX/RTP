@@ -1,0 +1,10 @@
+Optional plugin API libraries
+
+Place API JARs required by integrations that are not published to the configured Maven
+repositories in this directory. They are used only as compile-time dependencies and are
+not bundled into the RTP plugin artifact.
+
+Examples of integrations in this source package include Residence, Pueblos, CrashClaim,
+and any private or locally distributed claim-plugin APIs. Only add API JARs you are
+authorized to use and redistribute. Keep server plugin runtime JARs out of this folder
+unless their license explicitly permits it.
