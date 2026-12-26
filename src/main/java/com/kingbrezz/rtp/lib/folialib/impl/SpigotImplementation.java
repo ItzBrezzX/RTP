@@ -30,19 +30,19 @@ public class SpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<Void> runNextTick(Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       this.scheduler.runTask(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
-         future.complete((Object)null);
+         future.complete(null);
       });
       return future;
    }
 
    public CompletableFuture<Void> runAsync(Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       this.scheduler.runTaskAsynchronously(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
-         future.complete((Object)null);
+         future.complete(null);
       });
       return future;
    }
@@ -148,7 +148,7 @@ public class SpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<EntityTaskResult> runAtEntity(Entity entity, Consumer<WrappedTask> consumer) {
-      CompletableFuture<EntityTaskResult> future = new CompletableFuture();
+      CompletableFuture<EntityTaskResult> future = new CompletableFuture<>();
       this.scheduler.runTask(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
          future.complete(EntityTaskResult.SUCCESS);
@@ -157,7 +157,7 @@ public class SpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<EntityTaskResult> runAtEntityWithFallback(Entity entity, Consumer<WrappedTask> consumer, Runnable fallback) {
-      CompletableFuture<EntityTaskResult> future = new CompletableFuture();
+      CompletableFuture<EntityTaskResult> future = new CompletableFuture<>();
       this.scheduler.runTask(this.plugin, (task) -> {
          if (entity.isValid()) {
             consumer.accept(this.wrapTask(task));
@@ -240,7 +240,7 @@ public class SpigotImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<Boolean> teleportAsync(Player player, Location location) {
-      CompletableFuture<Boolean> future = new CompletableFuture();
+      CompletableFuture<Boolean> future = new CompletableFuture<>();
       this.runAtEntity(player, (task) -> {
          if (player.isValid() && player.isOnline()) {
             player.teleport(location);
