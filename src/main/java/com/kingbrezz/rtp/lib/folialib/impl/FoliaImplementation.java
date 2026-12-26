@@ -30,19 +30,19 @@ public class FoliaImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<Void> runNextTick(Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       this.globalRegionScheduler.run(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
-         future.complete((Object)null);
+         future.complete(null);
       });
       return future;
    }
 
    public CompletableFuture<Void> runAsync(Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       this.asyncScheduler.runNow(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
-         future.complete((Object)null);
+         future.complete(null);
       });
       return future;
    }
@@ -142,10 +142,10 @@ public class FoliaImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<Void> runAtLocation(Location location, Consumer<WrappedTask> consumer) {
-      CompletableFuture<Void> future = new CompletableFuture();
+      CompletableFuture<Void> future = new CompletableFuture<>();
       this.plugin.getServer().getRegionScheduler().run(this.plugin, location, (task) -> {
          consumer.accept(this.wrapTask(task));
-         future.complete((Object)null);
+         future.complete(null);
       });
       return future;
    }
@@ -213,7 +213,7 @@ public class FoliaImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<EntityTaskResult> runAtEntity(Entity entity, Consumer<WrappedTask> consumer) {
-      CompletableFuture<EntityTaskResult> future = new CompletableFuture();
+      CompletableFuture<EntityTaskResult> future = new CompletableFuture<>();
       ScheduledTask scheduledTask = entity.getScheduler().run(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
          future.complete(EntityTaskResult.SUCCESS);
@@ -226,7 +226,7 @@ public class FoliaImplementation implements ServerImplementation {
    }
 
    public CompletableFuture<EntityTaskResult> runAtEntityWithFallback(Entity entity, Consumer<WrappedTask> consumer, Runnable fallback) {
-      CompletableFuture<EntityTaskResult> future = new CompletableFuture();
+      CompletableFuture<EntityTaskResult> future = new CompletableFuture<>();
       ScheduledTask scheduledTask = entity.getScheduler().run(this.plugin, (task) -> {
          consumer.accept(this.wrapTask(task));
          future.complete(EntityTaskResult.SUCCESS);
