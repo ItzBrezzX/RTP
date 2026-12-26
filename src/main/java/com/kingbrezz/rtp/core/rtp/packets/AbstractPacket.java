@@ -40,7 +40,7 @@ public abstract class AbstractPacket {
    @Deprecated
    public void recievePacket(Player sender) {
       try {
-         ProtocolLibrary.getProtocolManager().recieveClientPacket(sender, this.getHandle());
+         ProtocolLibrary.getProtocolManager().receiveClientPacket(sender, this.getHandle());
       } catch (Exception e) {
          throw new RuntimeException("Cannot recieve packet.", e);
       }
