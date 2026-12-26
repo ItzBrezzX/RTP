@@ -48,7 +48,7 @@ public abstract class AbstractPacket {
 
    public void receivePacket(Player sender) {
       try {
-         ProtocolLibrary.getProtocolManager().recieveClientPacket(sender, this.getHandle());
+         ProtocolLibrary.getProtocolManager().receiveClientPacket(sender, this.getHandle());
       } catch (Exception e) {
          throw new RuntimeException("Cannot receive packet.", e);
       }
