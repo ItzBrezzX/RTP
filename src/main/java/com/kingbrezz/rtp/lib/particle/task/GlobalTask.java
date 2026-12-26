@@ -1,5 +1,6 @@
 package com.kingbrezz.rtp.lib.particle.task;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import org.bukkit.Bukkit;
@@ -11,6 +12,6 @@ public final class GlobalTask extends ParticleTask {
    }
 
    public Collection<Player> getTargetPlayers() {
-      return Bukkit.getOnlinePlayers();
+      return new ArrayList<>(Bukkit.getOnlinePlayers());
    }
 }
