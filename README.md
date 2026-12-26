@@ -105,10 +105,10 @@ RTP provides extensive configuration options to customize how teleportation work
 RTP declares compatibility with the following server platforms:
 
 <p align="center">
-  <img src="https://i.imgur.com/Gg4AL8N.jpeg" alt="Folia" height="48">
-  <img src="https://i.imgur.com/zV2405Y.png" alt="Paper" height="48">
-  <img src="https://i.imgur.com/q9i24Vz.png" alt="Purpur" height="48">
-  <img src="https://i.imgur.com/le9S9jH.png" alt="Spigot" height="48">
+  <img src="https://cdn.jsdelivr.net/gh/xena-studios/brand@1/badges/plugins/xplots/compact/folia.svg" height="32">
+  <img src="https://cdn.jsdelivr.net/gh/xena-studios/brand@1/badges/plugins/xplots/compact/paper.svg" height="32">
+  <img src="https://cdn.jsdelivr.net/gh/xena-studios/brand@1/badges/plugins/xplots/compact/purpur.svg" height="32">
+  <img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/spigot_vector.svg" height="32">
 </p>
 
 ## Optional Integrations
