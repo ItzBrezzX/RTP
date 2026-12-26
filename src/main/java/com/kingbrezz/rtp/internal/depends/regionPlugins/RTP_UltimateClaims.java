@@ -10,7 +10,9 @@ public class RTP_UltimateClaims implements RegionPluginCheck {
       boolean result = true;
       if (REGIONPLUGINS.ULTIMATECLAIMS.isEnabled()) {
          try {
-            JavaPlugin ultimateClaimsInstance = JavaPlugin.getPlugin(this.getPluginMainClass());
+            @SuppressWarnings("unchecked")
+            Class<? extends JavaPlugin> pluginClass = (Class<? extends JavaPlugin>) this.getPluginMainClass();
+            JavaPlugin ultimateClaimsInstance = JavaPlugin.getPlugin(pluginClass);
             Method getClaimManagerMethod = ultimateClaimsInstance.getClass().getMethod("getClaimManager");
             Object claimManager = getClaimManagerMethod.invoke(ultimateClaimsInstance);
             Method hasClaimMethod = claimManager.getClass().getMethod("hasClaim", Chunk.class);
