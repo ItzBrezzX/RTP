@@ -45,6 +45,14 @@ jobs:
         with:
           gradle-version: '8.10'
 
+      - name: Download compile-time integration API
+        run: |
+          mkdir -p libs
+          curl --fail --location --retry 3 \
+            'https://github.com/CallumJohnson/FactionsBridge/releases/download/1.3.8/FactionsBridge.-.1.3.8.Snapshot.jar' \
+            --output libs/FactionsBridge-1.3.8.jar
+          test -s libs/FactionsBridge-1.3.8.jar
+
       - name: Build plugin
         run: gradle clean build
 
