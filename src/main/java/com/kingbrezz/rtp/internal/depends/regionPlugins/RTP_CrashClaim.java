@@ -1,19 +1,17 @@
 package com.kingbrezz.rtp.internal.depends.regionPlugins;
 
-import net.crashcraft.crashclaim.CrashClaim;
 import org.bukkit.Location;
 
 public class RTP_CrashClaim implements RegionPluginCheck {
    public boolean check(Location loc) {
-      boolean result = true;
-      if (REGIONPLUGINS.CRASH_CLAIM.isEnabled()) {
-         try {
-            result = CrashClaim.getPlugin().getApi().getClaim(loc) == null;
-         } catch (Exception e) {
-            e.printStackTrace();
-         }
+      if (!REGIONPLUGINS.CRASH_CLAIM.isEnabled()) return true;
+      try {
+         Object plugin = RegionPluginReflection.staticCall("net.crashcraft.crashclaim.CrashClaim", "getPlugin");
+         Object api = RegionPluginReflection.call(plugin, "getApi");
+         return RegionPluginReflection.call(api, "getClaim", loc) == null;
+      } catch (Exception e) {
+         e.printStackTrace();
+         return true;
       }
-
-      return result;
    }
 }
