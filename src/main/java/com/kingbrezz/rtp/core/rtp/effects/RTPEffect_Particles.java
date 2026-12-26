@@ -115,7 +115,7 @@ public class RTPEffect_Particles {
          Vector vec = this.getVecCircle(index);
 
          for(ParticleEffect effect : this.effects) {
-            effect.display(loc.clone().add(vec), vec, 1.5F, 0, (ParticleData)null, (Player[])(p));
+            effect.display(loc.clone().add(vec), vec, 1.5F, 0, (ParticleData)null, new Player[]{p});
          }
       }
 
