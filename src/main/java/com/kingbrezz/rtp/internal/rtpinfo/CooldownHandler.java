@@ -89,7 +89,7 @@ public class CooldownHandler {
       if (this.cooldownByWorld) {
          HashMap<World, CooldownData> cooldownData = this.getData(p).getCooldowns();
          if (data != null) {
-            return (CooldownData)cooldownData.getOrDefault(world, (Object)null);
+            return (CooldownData)cooldownData.get(world);
          }
       } else if (data.getGlobalCooldown() > 0L) {
          return new CooldownData(p.getUniqueId(), data.getGlobalCooldown());
@@ -111,12 +111,12 @@ public class CooldownHandler {
    public void removeCooldown(Player player, World world) {
       if (this.enabled) {
          PlayerData playerData = this.getData(player);
-         CooldownData cooldownData = (CooldownData)playerData.getCooldowns().getOrDefault(world, (Object)null);
+         CooldownData cooldownData = (CooldownData)playerData.getCooldowns().get(world);
          if (cooldownData != null) {
             if (this.lockedAfter > 0) {
                if (playerData.getRtpCount() <= 0) {
                   this.savePlayer(player, world, cooldownData, true);
-                  this.getData(player).getCooldowns().put(world, (Object)null);
+                  this.getData(player).getCooldowns().put(world, null);
                } else {
                   this.savePlayer(player, world, cooldownData, false);
                }
