@@ -8,9 +8,9 @@ import org.bukkit.World;
 
 public class AsyncChunksPaper_9_12 implements AsyncChunks {
    public CompletableFuture<Chunk> getChunkAtAsync(World world, int x, int z, boolean gen, boolean isUrgent) {
-      CompletableFuture<Chunk> future = new CompletableFuture();
+      CompletableFuture<Chunk> future = new CompletableFuture<>();
       if (!gen && PaperLib.getMinecraftVersion() >= 12 && !world.isChunkGenerated(x, z)) {
-         future.complete((Object)null);
+         future.complete(null);
       } else {
          Objects.requireNonNull(future);
          World.ChunkLoadCallback chunkLoadCallback = future::complete;
