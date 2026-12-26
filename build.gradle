@@ -25,6 +25,9 @@ repositories {
     maven { url = 'https://raw.githubusercontent.com/FabioZumbi12/RedProtect/mvn-repo/' }
     maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
     maven { url = 'https://nexus.hc.to/content/repositories/pub_releases' }
+    maven { url = 'https://ci.ender.zone/plugin/repository/everything/' }
+    maven { url = 'https://repository.minecodes.pl/releases' }
+    maven { url = 'https://repo.glaremasters.me/repository/bloodshot' }
 }
 
 dependencies {
@@ -35,16 +38,23 @@ dependencies {
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.9'
     compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.2.15'
     compileOnly 'net.essentialsx:EssentialsX:2.20.1'
-    compileOnly 'com.github.cryptomorin:kingdoms:1.17.18.1-BETA'
+
+    // Optional integrations: their APIs are supplied by the server plugins.
+    compileOnly('com.github.cryptomorin:kingdoms:1.17.18.1-BETA') {
+        transitive = false
+    }
     compileOnly 'com.github.TownyAdvanced:Towny:0.98.6.6'
     compileOnly 'com.github.TechFortress:GriefPrevention:16.18.2'
     compileOnly 'com.github.angeschossen:LandsAPI:6.28.11'
-    compileOnly 'com.github.WiIIiam278:HuskTowns:1.8.2'
-    compileOnly 'com.dansplugins.factionsystem:FactionsBridge:1.3.8'
+    compileOnly 'net.william278:HuskTowns:1.8.2'
+    compileOnly files('libs/FactionsBridge-1.3.8.jar')
     compileOnly 'com.massivecraft:Factions:1.6.9.5-U0.6.8'
-    compileOnly 'br.net.fabiozumbi12.RedProtect:RedProtect-Core:7.7.3'
+    compileOnly('br.net.fabiozumbi12.RedProtect:RedProtect-Core:7.7.3') {
+        transitive = false
+    }
     compileOnly 'pl.minecodes.plots:plugin-api:3.4.5'
-    compileOnly 'com.griefdefender:api:2.1.0'
+    compileOnly 'com.github.bloodmc:GriefDefenderApi:920a610'
+
     compileOnly 'org.json:json:20240303'
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
     compileOnly 'org.projectlombok:lombok:1.18.32'
